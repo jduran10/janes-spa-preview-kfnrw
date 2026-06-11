@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="{{base}}/">
+          {{brand.name}}
+          <small>Skin care &amp; day spa</small>
+        </a>
+        <p class="tagline" style="margin-top: 1rem;">{{brand.tagline}}</p>
+      </div>
+      <div>
+        <h3>Visit us</h3>
+        <p>
+          {{contact.address.street}}<br>
+          {{contact.address.city}}, {{contact.address.region}}<br>
+          <a href="tel:{{contact.phoneHref}}">{{contact.phone}}</a><br>
+          <a href="#" data-email-user="contact" data-email-domain="janesspa.com" data-email-show="true">contact at janesspa dot com</a>
+          <noscript><br>Email: contact (at) janesspa (dot) com</noscript>
+        </p>
+        <p><a href="{{contact.mapsUrl}}" rel="noopener">Get directions</a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <dl class="hours">
+{{hoursHtml}}
+        </dl>
+        <p class="muted" style="font-size: 0.8125rem; margin-top: 0.75rem;">{{hoursNote}}</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{{base}}/services/">All services</a></li>
+          <li><a href="{{base}}/gift-cards/">Gift cards</a></li>
+          <li><a href="{{base}}/appointments/">Book an appointment</a></li>
+          <li><a href="{{base}}/specials/">Specials &amp; news</a></li>
+          <li><a href="{{base}}/about/">About us</a></li>
+          <li><a href="{{base}}/etiquette/">Spa etiquette</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© {{year}} {{brand.legalName}}. All rights reserved.</span>
+      <span>{{contact.address.street}}, {{contact.address.city}}, {{contact.address.region}}</span>
+    </div>
+  </div>
+</footer>
+<script src="{{base}}/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!--page {
+  "title": "Spa services & pricing in Regina | Jane's Spa",
+  "description": "Every service at Jane's Spa Regina with tax-included pricing: massage therapy, Dermalogica facials, lashes, Botox, laser hair removal, hand & foot care, waxing and more."
+} -->
+{{> head}}
+<main id="main">
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Services &amp; pricing</span>
+      <h1>Everything we do, priced in plain sight</h1>
+      <p class="lede">All prices include tax. Every treatment starts with a conversation about your skin, your body and your day — then we customize.</p>
+
+      <div class="chip-row" role="group" aria-label="Filter services by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All 18 services</button>
+        <button class="chip" type="button" data-filter="massage" aria-pressed="false">Massage &amp; treatments</button>
+        <button class="chip" type="button" data-filter="skin" aria-pressed="false">Skin</button>
+        <button class="chip" type="button" data-filter="medi" aria-pressed="false">Medi-services</button>
+        <button class="chip" type="button" data-filter="esthetics" aria-pressed="false">Esthetics</button>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+
+        <article class="card" data-category="massage">
+          <h3>Massage therapy</h3>
+          <p class="card__meta">30–90 min · $65–$125</p>
+          <p>Customized RMT massage (insurance receipts), hot stone, reflexology and Indian head massage.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/massage-treatments/#massage-therapy">See massage pricing</a>
+        </article>
+
+        <article class="card" data-category="massage">
+          <h3>Body treatments &amp; spray tanning</h3>
+          <p class="card__meta">Spray tan $50 · gel wrap 60 min, $100</p>
+          <p>Re-Hydration &amp; Repair body gel wrap for dry, irritated or sun-stressed skin, plus spray tans with full prep guidance.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/massage-treatments/#body-treatments">See body treatments</a>
+        </article>
+
+        <article class="card" data-category="massage">
+          <h3>Spa packages</h3>
+          <p class="card__meta">2–4.5 hours · $150–$373</p>
+          <p>Six bundled afternoons, from Head &amp; Sole to the full Indulgence. Complimentary 10-minute makeup touch-up if you mention it at booking.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/massage-treatments/#spa-packages">Compare packages</a>
+        </article>
+
+        <article class="card" data-category="massage">
+          <h3>Group parties</h3>
+          <p class="card__meta">Bridal, kids, corporate · liquor licensed</p>
+          <p>Pedicure room for six, Little Starlet parties at $50 per child, and a bridal special that can make the bride's service free.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/massage-treatments/#group-parties">Plan a party</a>
+        </article>
+
+        <article class="card" data-category="skin">
+          <h3>Skin care — basic</h3>
+          <p class="card__meta">45–80 min · $80–$160</p>
+          <p>Five core Dermalogica facials, including the Pro 70 Classic, teen-focused Clear Start and a purifying back facial.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/skin/#basic">See basic facials</a>
+        </article>
+
+        <article class="card" data-category="skin">
+          <h3>Skin care — deluxe</h3>
+          <p class="card__meta">90 min · $120–$160</p>
+          <p>Pro 90 facials matched to acne, mature, dry or rosacea-prone skin, plus the Dermalogica Pro Power Peel.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/skin/#deluxe">See deluxe facials</a>
+        </article>
+
+        <article class="card" data-category="skin">
+          <h3>Skin care — targeted</h3>
+          <p class="card__meta">Add-ons from $20 · treatments to $140</p>
+          <p>Dermaplaning, microdermabrasion, extraction treatments and 15-minute facial add-ons.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/skin/#targeted">See targeted treatments</a>
+        </article>
+
+        <article class="card" data-category="skin">
+          <h3>Makeup</h3>
+          <p class="card__meta">Free colour match · bridal $84</p>
+          <p>Jane Iredale mineral makeup: bridal consultations, lessons, post-facial touch-ups.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/skin/#makeup">See makeup services</a>
+        </article>
+
+        <article class="card" data-category="skin">
+          <h3>Piercing</h3>
+          <p class="card__meta">$45–$90 · aftercare solution included</p>
+          <p>Ear, face and body piercing — lobes to septum — with at-home care solution in every price.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/skin/#piercing">See piercing prices</a>
+        </article>
+
+        <article class="card" data-category="medi">
+          <h3>Botox</h3>
+          <p class="card__meta">$10 per unit · certified doctor</p>
+          <p>Administered by a certified doctor on staff. Unit guides per area, and straight answers to the common myths.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/medi/#botox">See Botox details</a>
+        </article>
+
+        <article class="card" data-category="medi">
+          <h3>Laser hair removal</h3>
+          <p class="card__meta">$55–$380 by area</p>
+          <p>Certified laser technician, free 20-minute consultation required before your first treatment.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/medi/#laser">See laser pricing</a>
+        </article>
+
+        <article class="card" data-category="medi">
+          <h3>Microblading, nano &amp; ombre brows</h3>
+          <p class="card__meta">$450–$550 · first touch-up included</p>
+          <p>Three semi-permanent brow techniques, with consultation, shaping, colour work and aftercare kit included.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/medi/#brows">See brow services</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Eyelash extensions</h3>
+          <p class="card__meta">Full sets $160–$240 · fills from $60</p>
+          <p>Classic, hybrid and volume sets with 2-, 3- and 4-week fill pricing. Removal free with a new full set.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#lashes">See lash pricing</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Lash lift</h3>
+          <p class="card__meta">$85–$95 · lasts 6–8 weeks</p>
+          <p>Your own lashes, lifted from the root — alone or with lash and brow tint.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#lash-lift">See lash lift options</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Tinting &amp; henna brows</h3>
+          <p class="card__meta">$25–$55 · henna $45</p>
+          <p>Brow and lash tinting separately or together, plus henna brows with Ingrid.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#tinting">See tinting prices</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Hand &amp; foot care</h3>
+          <p class="card__meta">20–80 min · $30–$100</p>
+          <p>Ten manicures and pedicures from quick maintenance to deluxe with paraffin and brown-sugar scrub.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#hand-foot">See mani/pedi menu</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Men's services</h3>
+          <p class="card__meta">$15–$118</p>
+          <p>Gentlemen's facial, manicure, pedicure, and waxing or sugaring by area.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#mens">See men's menu</a>
+        </article>
+
+        <article class="card" data-category="esthetics">
+          <h3>Wax &amp; sugaring</h3>
+          <p class="card__meta">$15–$130 · taxes included</p>
+          <p>Full-body waxing and sugaring by area, with combination pricing for legs and bikini.</p>
+          <a class="btn btn--ghost" href="{{base}}/services/esthetics/#wax">See wax pricing</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+{{> cta-band}}
+</main>
+{{> footer}}

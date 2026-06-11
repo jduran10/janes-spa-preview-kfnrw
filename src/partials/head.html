@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <link rel="canonical" href="{{page.url}}">
+
+  <meta property="og:site_name" content="{{brand.name}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{page.url}}">
+  <meta property="og:image" content="{{page.ogImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="{{theme.colors.spruce-900}}">
+  <link rel="icon" href="{{base}}/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{base}}/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{base}}/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="{{base}}/assets/img/site.webmanifest">
+
+  <link rel="preload" href="{{base}}/assets/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{base}}/assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{base}}/css/tokens.css">
+  <link rel="stylesheet" href="{{base}}/css/main.css">
+
+  <meta name="review-feedback" content="{{review.feedbackTo}}|{{review.feedbackCc}}">
+  <script type="application/ld+json">
+{{jsonld}}
+  </script>
+</head>
+<body class="{{page.bodyClass}}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="{{base}}/">
+      {{brand.name}}
+      <small>Skin care &amp; day spa · Regina</small>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{{base}}/services/">Services</a></li>
+        <li><a href="{{base}}/gift-cards/">Gift cards</a></li>
+        <li><a href="{{base}}/specials/">Specials</a></li>
+        <li><a href="{{base}}/about/">About</a></li>
+        <li><a class="btn btn--primary" href="{{base}}/appointments/">Book an appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

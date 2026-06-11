@@ -1,0 +1,65 @@
+{
+  "_comment": "REBRAND CENTRAL — brand name, tagline, logo, colors, contact, hours all live here. A future rename (e.g. to Jane's Wellness Collective) is a one-file change: edit this file and run `node build.js`.",
+  "brand": {
+    "name": "Jane's Spa",
+    "legalName": "Jane's Skin Care & Day Spa",
+    "shortName": "Jane's",
+    "tagline": "Beauty is our passion. Service is our obsession.",
+    "thesis": "Regina's original day spa — 40 years of expert skin care, massage, esthetics and medi-services under one roof.",
+    "logoPath": "/assets/img/janesspa-logo.png",
+    "logoAlt": "Jane's Spa logo"
+  },
+  "contact": {
+    "phone": "1 (306) 757-8889",
+    "phoneHref": "+13067578889",
+    "email": "contact@janesspa.com",
+    "address": {
+      "street": "2323 Smith St.",
+      "city": "Regina",
+      "region": "SK",
+      "postalCode": "S4P 2P7",
+      "country": "CA"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jane%27s+Spa+2323+Smith+St+Regina+SK"
+  },
+  "hours": [
+    { "days": "Monday", "open": "Closed", "close": "" },
+    { "days": "Tuesday", "open": "9:30 AM", "close": "5:00 PM" },
+    { "days": "Wednesday – Thursday", "open": "9:30 AM", "close": "8:00 PM" },
+    { "days": "Friday – Saturday", "open": "9:30 AM", "close": "5:00 PM" },
+    { "days": "Sunday", "open": "Closed", "close": "" }
+  ],
+  "hoursNote": "Evenings may run later — we stay until the last client. Closed all statutory holidays.",
+  "links": {
+    "giftCards": "https://www.anycard.ca/store/Janes",
+    "facebook": "",
+    "instagram": "",
+    "bookingEngine": ""
+  },
+  "review": {
+    "feedbackTo": "contact@janesspa.com",
+    "feedbackCc": "info@independentaccounting.ca"
+  },
+  "seo": {
+    "baseUrl": "https://EDIT-ME-AFTER-DEPLOY.github.io/janesspa-site",
+    "defaultDescription": "Regina's original day spa — 40 years running. Customized facials, RMT massage, lashes, Botox and full esthetics at 2323 Smith St., Regina, SK. Book an appointment or buy a gift card.",
+    "geo": { "latitude": 50.4426, "longitude": -104.6128 }
+  },
+  "theme": {
+    "colors": {
+      "spruce-900": "#16302B",
+      "spruce-700": "#2C4A42",
+      "sage-300": "#C9D4C5",
+      "steam-50": "#F6F4EF",
+      "stone-200": "#E3DDD1",
+      "brass-300": "#C8A551",
+      "brass-500": "#A8842C",
+      "brass-700": "#7A5F1D",
+      "ink-900": "#1F2B27"
+    },
+    "fonts": {
+      "display": "Gloock",
+      "body": "Albert Sans"
+    }
+  }
+}

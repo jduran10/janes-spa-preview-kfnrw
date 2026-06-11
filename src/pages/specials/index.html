@@ -1,0 +1,26 @@
+<!--page {
+  "title": "Specials & news | Jane's Spa, Regina",
+  "description": "Current specials at Jane's Spa Regina — monthly treatment offers, Botox Days with Dr. Dash, and seasonal promotions. Mention the special when you book."
+} -->
+{{> head}}
+<main id="main">
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Specials &amp; news</span>
+      <h1>This month at Jane's</h1>
+      <p class="lede">Specials change monthly and most can't be combined — mention the one you want when you book.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid grid--2" data-stagger>
+{{> content/specials}}
+      </div>
+      <p class="muted mt-2">Want first dibs? Ask the front desk to add you to the specials list next time you're in.</p>
+    </div>
+  </section>
+
+{{> cta-band}}
+</main>
+{{> footer}}

@@ -1,0 +1,21 @@
+<!--page {
+  "title": "Page not found | Jane's Spa",
+  "description": "That page has wandered off to the quiet room. Find services, gift cards and appointments at Jane's Spa, Regina.",
+  "noindex": true
+} -->
+{{> head}}
+<main id="main">
+  <section class="section center">
+    <div class="wrap" style="max-width: 620px;">
+      {{> steam-rule}}
+      <h1>That page is in the quiet room</h1>
+      <p class="lede" style="margin-inline: auto;">It's not answering — phones off is house policy. Here's where you probably meant to go:</p>
+      <div class="cta-row" style="justify-content: center;">
+        <a class="btn btn--primary" href="{{base}}/services/">All services</a>
+        <a class="btn btn--ghost" href="{{base}}/gift-cards/">Gift cards</a>
+        <a class="btn btn--ghost" href="{{base}}/appointments/">Book an appointment</a>
+      </div>
+    </div>
+  </section>
+</main>
+{{> footer}}

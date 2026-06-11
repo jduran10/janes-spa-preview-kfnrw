@@ -1,0 +1,96 @@
+<!--page {
+  "title": "Book an appointment | Jane's Spa, Regina",
+  "description": "Request an appointment at Jane's Spa Regina — massage, facials, lashes, Botox and esthetics. Call 1 (306) 757-8889 or send a request online. 2323 Smith St., Regina."
+} -->
+{{> head}}
+<main id="main">
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Appointments</span>
+      <h1>Request an appointment</h1>
+      <p class="lede">Fastest: call <a href="tel:{{contact.phoneHref}}">{{contact.phone}}</a> during <a href="#hours-block">spa hours</a>. Or send a request below and we'll confirm a time with you.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid grid--2" style="align-items: start;">
+
+        <form class="card reveal" data-mailto-form data-subject="Appointment request">
+          <h2 style="font-size: 1.5rem;">Tell us what you'd like</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ap-name">Name</label>
+              <input id="ap-name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="ap-phone">Phone</label>
+              <input id="ap-phone" name="Phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field field--full">
+              <label for="ap-service">Service</label>
+              <select id="ap-service" name="Service">
+                <option>Massage therapy</option>
+                <option>Facial / skin care</option>
+                <option>Spa package</option>
+                <option>Eyelash extensions / lash lift</option>
+                <option>Manicure / pedicure</option>
+                <option>Waxing or sugaring</option>
+                <option>Botox</option>
+                <option>Laser hair removal</option>
+                <option>Microblading / brows</option>
+                <option>Spray tan / body treatment</option>
+                <option>Group party / bridal</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="ap-when">Preferred days &amp; times</label>
+              <input id="ap-when" name="Preferred times" type="text" placeholder="e.g. Thursday evening, or any Saturday morning">
+            </div>
+            <div class="field field--full">
+              <label for="ap-notes">Anything we should know?</label>
+              <textarea id="ap-notes" name="Notes" rows="3" placeholder="Gift card to redeem, allergies, who the appointment is for…"></textarea>
+              <span class="hint">Booking a spa package? Mention the complimentary 10-minute makeup touch-up.</span>
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit" style="margin-top: 1.25rem;">Send the request</button>
+          <p class="muted" style="font-size: 0.8125rem; margin-top: 0.75rem;">This opens a pre-filled email to the front desk in your mail app — nothing sends until you hit send. We confirm every appointment by phone or email.</p>
+        </form>
+
+        <div class="reveal">
+          <div class="card">
+            <h3 id="hours-block">Hours</h3>
+            <dl class="hours">
+{{hoursHtml}}
+            </dl>
+            <p class="muted mb-0" style="font-size: 0.8125rem;">{{hoursNote}}</p>
+          </div>
+          <div class="card mt-2">
+            <h3>Good to know</h3>
+            <ul style="margin: 0; padding-left: 1.1rem;">
+              <li>Arrive 15 minutes early to settle in — late arrivals may be shortened or rescheduled.</li>
+              <li>Spa packages and multiple services are reserved with a credit card or pre-payment.</li>
+              <li>We ask for 24 hours' notice to cancel; missed notice carries a 50% fee.</li>
+              <li>Laser hair removal starts with a free 20-minute consultation.</li>
+            </ul>
+            <p class="mb-0" style="margin-top: 0.75rem;"><a href="{{base}}/etiquette/">Full spa etiquette →</a></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================================================================
+           BOOKING ENGINE INTEGRATION SLOT
+           When Jane's adopts online booking (Square Appointments, Vagaro,
+           Mindbody…), paste the provider's embed snippet inside this section
+           and delete the request form above. The header nav "Book" button
+           already points here, so nothing else changes.
+           ================================================================== -->
+
+    </div>
+  </section>
+
+{{> cta-band}}
+</main>
+{{> footer}}

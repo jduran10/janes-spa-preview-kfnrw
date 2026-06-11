@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "janesspa",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["serve.js"],
+      "cwd": "C:\\SaaSStudio\\janesspa-site",
+      "port": 5173
+    }
+  ]
+}

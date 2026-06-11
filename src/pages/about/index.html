@@ -1,0 +1,63 @@
+<!--page {
+  "title": "About Jane's Spa — Regina's original day spa, 40 years running",
+  "description": "Jane's Skin Care & Day Spa is Regina's original day spa, 40 years running — Paragon Award winner for customer service, Dermalogica-certified therapists, RMTs and a certified doctor on staff."
+} -->
+{{> head}}
+<main id="main">
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>Regina's original day spa</h1>
+      <p class="lede">{{brand.tagline}}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid grid--2" style="align-items: center;">
+        <div class="reveal">
+          <p class="lede">Jane's is Regina's original day spa — forty years running.</p>
+          <p>A winner of the Regina Chamber of Commerce <strong>Paragon Award for Customer Service Excellence</strong>, Jane's offers a complete range of services under one roof: customized facials, registered massage therapy, esthetics and medi-services.</p>
+          <p>Our team of <strong>Dermalogica-certified expert skin therapists</strong> provides the latest in spa procedures and technology. From product advice and consultations to customized programs and therapies — from an exquisite facial to an afternoon escape — Jane's takes a holistic approach to treating the body, mind and spirit.</p>
+          <p class="mb-0">Massage comes from <strong>Registered Massage Therapists</strong> (insurance receipts included), Botox from a <strong>certified doctor on staff</strong>, and laser from a <strong>certified laser technician</strong>. Forty years in, the standard hasn't moved.</p>
+        </div>
+        <div class="reveal">
+          <!-- VIDEO SLOT 2 of 2 — ambient loop of the front room / reception.
+               REPLACE: drop a short muted MP4 at assets/video/welcome.mp4 with a
+               poster frame at assets/img/welcome-poster.jpg, then swap this div:
+               <video class="media-frame media-frame--portrait" autoplay muted loop playsinline
+                      poster="...img/welcome-poster.jpg" src="...video/welcome.mp4"></video> -->
+          <figure class="media-frame media-frame--portrait ambient" aria-hidden="true">
+            <figcaption>The front room — replace with a short welcome loop or interior photo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--tint">
+    <div class="wrap">
+      <div class="grid grid--3" data-stagger>
+        <div class="card">
+          <h3>40 years</h3>
+          <p class="mb-0">Regina's original day spa — opened decades before "self-care" was a hashtag, still family-run on Smith Street.</p>
+        </div>
+        <div class="card">
+          <h3>Certified, throughout</h3>
+          <p class="mb-0">Dermalogica-certified skin therapists, RMTs, a certified laser technician, and a certified doctor for Botox.</p>
+        </div>
+        <div class="card">
+          <h3>Customized, always</h3>
+          <p class="mb-0">Skin analysis before product. Massage matched to your body. No laminated one-size-fits-all menu.</p>
+        </div>
+      </div>
+      <div class="cta-row reveal" style="justify-content: center;">
+        <a class="btn btn--primary" href="{{base}}/appointments/">Book an appointment</a>
+        <a class="btn btn--ghost" href="{{base}}/etiquette/">Read our spa etiquette</a>
+      </div>
+    </div>
+  </section>
+
+{{> cta-band}}
+</main>
+{{> footer}}
