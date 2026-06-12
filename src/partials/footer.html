@@ -14,8 +14,7 @@
           {{contact.address.street}}<br>
           {{contact.address.city}}, {{contact.address.region}}<br>
           <a href="tel:{{contact.phoneHref}}">{{contact.phone}}</a><br>
-          <a href="#" data-email-user="contact" data-email-domain="janesspa.com" data-email-show="true">contact at janesspa dot com</a>
-          <noscript><br>Email: contact (at) janesspa (dot) com</noscript>
+          <a href="mailto:{{contact.email}}">{{contact.email}}</a>
         </p>
         <p><a href="{{contact.mapsUrl}}" rel="noopener">Get directions</a></p>
       </div>

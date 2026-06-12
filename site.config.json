@@ -41,6 +41,8 @@
     "feedbackCc": "info@independentaccounting.ca"
   },
   "seo": {
+    "_preview": "true = noindex everywhere + review-mode feedback button enabled. Set to false at real launch.",
+    "preview": true,
     "baseUrl": "https://jduran10.github.io/janes-spa-preview-kfnrw",
     "defaultDescription": "Regina's original day spa — 40 years running. Customized facials, RMT massage, lashes, Botox and full esthetics at 2323 Smith St., Regina, SK. Book an appointment or buy a gift card.",
     "geo": { "latitude": 50.4426, "longitude": -104.6128 }

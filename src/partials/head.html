@@ -15,6 +15,7 @@
   <meta property="og:image" content="{{page.ogImage}}">
   <meta name="twitter:card" content="summary_large_image">
 
+  {{robotsMeta}}
   <meta name="theme-color" content="{{theme.colors.spruce-900}}">
   <link rel="icon" href="{{base}}/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{base}}/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,7 +27,8 @@
   <link rel="stylesheet" href="{{base}}/css/tokens.css">
   <link rel="stylesheet" href="{{base}}/css/main.css">
 
-  <meta name="review-feedback" content="{{review.feedbackTo}}|{{review.feedbackCc}}">
+  {{reviewMeta}}
+  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {{jsonld}}
   </script>

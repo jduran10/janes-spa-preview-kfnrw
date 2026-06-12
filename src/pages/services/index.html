@@ -1,6 +1,6 @@
 <!--page {
   "title": "Spa services & pricing in Regina | Jane's Spa",
-  "description": "Every service at Jane's Spa Regina with tax-included pricing: massage therapy, Dermalogica facials, lashes, Botox, laser hair removal, hand & foot care, waxing and more."
+  "description": "Every service at Jane's Spa Regina with tax-included pricing — massage, facials, lashes, Botox, laser, nails and waxing."
 } -->
 {{> head}}
 <main id="main">
@@ -10,6 +10,7 @@
       <h1>Everything we do, priced in plain sight</h1>
       <p class="lede">All prices include tax. Every treatment starts with a conversation about your skin, your body and your day — then we customize.</p>
 
+      <h2 class="visually-hidden">All services</h2>
       <div class="chip-row" role="group" aria-label="Filter services by category">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">All 18 services</button>
         <button class="chip" type="button" data-filter="massage" aria-pressed="false">Massage &amp; treatments</button>
@@ -17,6 +18,7 @@
         <button class="chip" type="button" data-filter="medi" aria-pressed="false">Medi-services</button>
         <button class="chip" type="button" data-filter="esthetics" aria-pressed="false">Esthetics</button>
       </div>
+      <p class="visually-hidden" role="status" id="filter-status"></p>
 
       <div class="grid grid--3" data-stagger>
 

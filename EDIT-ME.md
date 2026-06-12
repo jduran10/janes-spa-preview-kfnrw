@@ -64,8 +64,9 @@ Mon closed · Tue 9:30–5 · Wed–Thu 9:30–8 · Fri–Sat 9:30–5 · Sun cl
   to the schema.
 
 ## Technical, after first deploy
-- `site.config.json → seo.baseUrl` — set to the real GitHub Pages URL after
-  the first deploy (currently a placeholder), then push once more.
+- **`seo.preview` is `true`** — the preview is deliberately invisible to
+  Google. At real launch set it to `false` (and `seo.baseUrl` to the real
+  domain) or the live site will never be indexed.
 - When the real janesspa.com domain cuts over: set up 301 redirects from the
   18 old `/catalog_entries/…` and `/dt_catalog/…` URLs (list in README).
 - Email: the new site shows contact@janesspa.com properly (the old site

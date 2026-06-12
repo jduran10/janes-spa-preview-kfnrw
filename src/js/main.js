@@ -58,29 +58,28 @@
   var chips = document.querySelectorAll('.chip[data-filter]');
   if (chips.length) {
     var cards = document.querySelectorAll('[data-category]');
+    var status = document.getElementById('filter-status');
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         chips.forEach(function (c) {
           c.setAttribute('aria-pressed', String(c === chip));
         });
         var want = chip.getAttribute('data-filter');
+        var shown = 0;
         cards.forEach(function (card) {
           var show = want === 'all' || card.getAttribute('data-category') === want;
           card.hidden = !show;
+          if (show) shown++;
         });
+        if (status) {
+          status.textContent =
+            want === 'all'
+              ? 'Showing all ' + shown + ' services'
+              : 'Showing ' + shown + ' services in ' + chip.textContent.trim();
+        }
       });
     });
   }
-
-  /* ---------- accessible email de-obfuscation ----------
-     The old site rendered the address as corrupted text ("s6a2b13").
-     Here the address is assembled on first paint; <noscript> carries a
-     human-readable fallback. */
-  document.querySelectorAll('a[data-email-user]').forEach(function (a) {
-    var addr = a.getAttribute('data-email-user') + '@' + a.getAttribute('data-email-domain');
-    a.href = 'mailto:' + addr;
-    if (a.getAttribute('data-email-show') === 'true') a.textContent = addr;
-  });
 
   /* ---------- request forms (static site: compose an email) ----------
      Forms marked data-mailto-form open the user's mail app with a pre-filled

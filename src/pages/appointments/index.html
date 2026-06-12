@@ -1,6 +1,6 @@
 <!--page {
   "title": "Book an appointment | Jane's Spa, Regina",
-  "description": "Request an appointment at Jane's Spa Regina — massage, facials, lashes, Botox and esthetics. Call 1 (306) 757-8889 or send a request online. 2323 Smith St., Regina."
+  "description": "Request an appointment at Jane's Spa Regina — call 1 (306) 757-8889 or send a request online. 2323 Smith St., downtown Regina."
 } -->
 {{> head}}
 <main id="main">
@@ -20,11 +20,11 @@
           <h2 style="font-size: 1.5rem;">Tell us what you'd like</h2>
           <div class="form-grid">
             <div class="field">
-              <label for="ap-name">Name</label>
+              <label for="ap-name">Name (required)</label>
               <input id="ap-name" name="Name" type="text" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="ap-phone">Phone</label>
+              <label for="ap-phone">Phone (required)</label>
               <input id="ap-phone" name="Phone" type="tel" autocomplete="tel" required>
             </div>
             <div class="field field--full">
@@ -50,8 +50,8 @@
             </div>
             <div class="field field--full">
               <label for="ap-notes">Anything we should know?</label>
-              <textarea id="ap-notes" name="Notes" rows="3" placeholder="Gift card to redeem, allergies, who the appointment is for…"></textarea>
-              <span class="hint">Booking a spa package? Mention the complimentary 10-minute makeup touch-up.</span>
+              <textarea id="ap-notes" name="Notes" rows="3" aria-describedby="ap-notes-hint" placeholder="Gift card to redeem, allergies, who the appointment is for…"></textarea>
+              <span class="hint" id="ap-notes-hint">Booking a spa package? Mention the complimentary 10-minute makeup touch-up.</span>
             </div>
           </div>
           <button class="btn btn--primary" type="submit" style="margin-top: 1.25rem;">Send the request</button>
@@ -91,6 +91,5 @@
     </div>
   </section>
 
-{{> cta-band}}
 </main>
 {{> footer}}

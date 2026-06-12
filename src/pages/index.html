@@ -1,6 +1,6 @@
 <!--page {
-  "title": "Jane's Spa — Regina's original day spa | Facials, massage, lashes & Botox",
-  "description": "Regina's original day spa, 40 years running. Customized Dermalogica facials, RMT massage, lash extensions, Botox and full esthetics at 2323 Smith St., Regina. Book an appointment or buy a gift card."
+  "title": "Jane's Spa | Day Spa in Regina — Facials, Massage & Botox",
+  "description": "Regina's original day spa — 40 years running. Dermalogica facials, RMT massage, lash extensions, Botox and esthetics at 2323 Smith St. Book today."
 } -->
 {{> head}}
 <main id="main">
@@ -81,9 +81,7 @@
           <!-- VIDEO SLOT 1 of 2 — ambient loop of the spa interior (steam, towels, quiet).
                REPLACE: drop a short muted MP4 at assets/video/ambience.mp4 and a poster
                frame at assets/img/ambience-poster.jpg, then remove the .ambient div. -->
-          <figure class="media-frame media-frame--portrait ambient" aria-hidden="true">
-            <figcaption>The quiet room — replace with a 10-second ambient loop of the spa</figcaption>
-          </figure>
+          <figure class="media-frame media-frame--portrait ambient" aria-hidden="true"></figure>
         </div>
       </div>
     </div>
@@ -133,7 +131,7 @@
         <div class="reveal">
           <span class="eyebrow">Gift cards</span>
           <h2>The gift that smells like eucalyptus</h2>
-          <p class="lede">Bought online in two minutes, delivered by email or text, never expires. Redeemable on every service and product in the spa.</p>
+          <p class="lede">Two minutes online, never expires — and if you're gifting a group, the pedicure room seats six.</p>
           <div class="cta-row">
             <a class="btn btn--primary" href="{{base}}/gift-cards/">Find the right amount</a>
             <a class="btn btn--ghost" href="{{links.giftCards}}" rel="noopener">Buy a gift card now</a>
@@ -208,7 +206,7 @@
           <p>{{contact.address.street}}<br>{{contact.address.city}}, {{contact.address.region}} {{contact.address.postalCode}}</p>
           <p><a href="{{contact.mapsUrl}}" rel="noopener">Get directions</a></p>
           <p class="mb-0"><a href="tel:{{contact.phoneHref}}">{{contact.phone}}</a><br>
-          <a href="#" data-email-user="contact" data-email-domain="janesspa.com" data-email-show="true">contact at janesspa dot com</a></p>
+          <a href="mailto:{{contact.email}}">{{contact.email}}</a></p>
         </div>
         <div class="card">
           <h3>Hours</h3>

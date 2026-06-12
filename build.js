@@ -126,10 +126,10 @@ function jsonld() {
     name: config.brand.name,
     alternateName: config.brand.legalName,
     slogan: config.brand.tagline,
-    url: BASE_URL || undefined,
+    url: BASE_URL ? BASE_URL + '/' : undefined,
     image: BASE_URL ? BASE_URL + '/assets/img/og-default.jpg' : undefined,
     logo: BASE_URL ? BASE_URL + config.brand.logoPath : undefined,
-    telephone: c.phone,
+    telephone: c.phoneHref,
     email: c.email,
     priceRange: '$$',
     address: {
@@ -239,6 +239,15 @@ ${colors}
       year: new Date().getFullYear(),
       hoursHtml: hoursHtml(),
       jsonld: jsonld(),
+      // preview builds are kept out of search indexes and carry the
+      // review-mode routing meta; production builds get neither.
+      robotsMeta:
+        config.seo.preview || page.noindex
+          ? '<meta name="robots" content="noindex, nofollow">'
+          : '',
+      reviewMeta: config.seo.preview
+        ? `<meta name="review-feedback" content="${config.review.feedbackTo}|${config.review.feedbackCc}">`
+        : '',
     };
 
     html = includePartials(html, rel);

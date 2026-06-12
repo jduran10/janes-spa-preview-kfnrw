@@ -48,6 +48,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* sticky header clearance for anchor targets */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -135,9 +136,15 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass-500);
+  outline: 2px solid var(--brass-700);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.hero :focus-visible,
+.section--dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--brass-300);
 }
 
 ::selection {
@@ -332,6 +339,11 @@ a:hover {
 
   .site-nav .btn {
     margin-top: 0.75rem;
+  }
+
+  .site-nav a.btn--primary {
+    color: var(--steam-50);
+    text-align: center;
   }
 }
 
@@ -554,7 +566,9 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(22, 48, 43, 0.88) 0%, rgba(22, 48, 43, 0.25) 55%, rgba(22, 48, 43, 0.05) 100%);
+  /* scrim stays >= .85 alpha behind the text band so sage copy holds 4.5:1
+     over any future replacement photo */
+  background: linear-gradient(to top, rgba(22, 48, 43, 0.92) 0%, rgba(22, 48, 43, 0.85) 35%, rgba(22, 48, 43, 0.3) 70%, rgba(22, 48, 43, 0.05) 100%);
 }
 
 .door:hover img,
@@ -649,7 +663,7 @@ details summary::-webkit-details-marker {
 }
 
 details summary::after {
-  content: "+";
+  content: "+" / "";
   font-family: var(--font-display);
   font-size: 1.25rem;
   color: var(--brass-500);
@@ -689,7 +703,7 @@ details .details__body > :last-child {
   font-weight: 500;
   padding: 0.45rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid var(--stone-200);
+  border: 1px solid color-mix(in srgb, var(--spruce-700) 65%, #fff);
   background: #fff;
   color: var(--ink-900);
   cursor: pointer;
@@ -739,7 +753,8 @@ details .details__body > :last-child {
   font: inherit;
   color: var(--ink-900);
   background: #fff;
-  border: 1px solid var(--stone-200);
+  /* >= 3:1 boundary contrast against white (WCAG 1.4.11) */
+  border: 1px solid color-mix(in srgb, var(--spruce-700) 65%, #fff);
   border-radius: var(--radius-sm);
   padding: 0.7rem 0.9rem;
 }
@@ -876,35 +891,37 @@ details .details__body > :last-child {
   justify-content: space-between;
 }
 
-/* ---------- motion: scroll reveals ---------- */
-.reveal {
+/* ---------- motion: scroll reveals ----------
+   Hidden states are gated on html.js (set inline in <head>), so the page is
+   fully visible when JavaScript is off, blocked, or fails. */
+.js .reveal {
   opacity: 0;
   translate: 0 16px;
   transition: opacity 0.8s var(--ease-settle), translate 0.8s var(--ease-settle);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   translate: 0 0;
 }
 
-[data-stagger] > * {
+.js [data-stagger] > * {
   opacity: 0;
   translate: 0 16px;
   transition: opacity 0.8s var(--ease-settle), translate 0.8s var(--ease-settle);
 }
 
-[data-stagger].is-visible > * {
+.js [data-stagger].is-visible > * {
   opacity: 1;
   translate: 0 0;
 }
 
-[data-stagger].is-visible > :nth-child(2) { transition-delay: 90ms; }
-[data-stagger].is-visible > :nth-child(3) { transition-delay: 180ms; }
-[data-stagger].is-visible > :nth-child(4) { transition-delay: 270ms; }
-[data-stagger].is-visible > :nth-child(5) { transition-delay: 360ms; }
-[data-stagger].is-visible > :nth-child(6) { transition-delay: 450ms; }
-[data-stagger].is-visible > :nth-child(n + 7) { transition-delay: 520ms; }
+.js [data-stagger].is-visible > :nth-child(2) { transition-delay: 90ms; }
+.js [data-stagger].is-visible > :nth-child(3) { transition-delay: 180ms; }
+.js [data-stagger].is-visible > :nth-child(4) { transition-delay: 270ms; }
+.js [data-stagger].is-visible > :nth-child(5) { transition-delay: 360ms; }
+.js [data-stagger].is-visible > :nth-child(6) { transition-delay: 450ms; }
+.js [data-stagger].is-visible > :nth-child(n + 7) { transition-delay: 520ms; }
 
 /* calm static page for reduced-motion users */
 @media (prefers-reduced-motion: reduce) {
@@ -916,8 +933,8 @@ details .details__body > :last-child {
     animation: none;
   }
 
-  .reveal,
-  [data-stagger] > * {
+  .js .reveal,
+  .js [data-stagger] > * {
     opacity: 1;
     translate: none;
     transition: none;

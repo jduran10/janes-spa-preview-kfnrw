@@ -91,10 +91,18 @@ Exhale, not tech demo:
 
 ## Chanel rule (final pass)
 
-After assembly, one accessory gets removed. Logged here when done.
-- Removed: `door__count` pill badges ("12 services") on the homepage category
-  doors — four floating pills competed with the steam rule for ornament
-  status. Service counts remain on the Services index where they're useful.
+After assembly, accessories removed (logged from the multi-agent critique):
+- `door__count` pill badges ("12 services") on the homepage category doors —
+  four floating pills competed with the steam rule for ornament status.
+- The steam rule inside the closing CTA band — it appeared on every page and
+  was turning the signature into wallpaper. The ornament now marks true
+  section thresholds only.
+- The visible placeholder captions inside the two ambient video slots — the
+  slots remain (documented in HTML comments + README shot-list) but read as
+  quiet texture, not as a production note.
+- The about page's one templated paragraph ("latest procedures and
+  technology… body, mind and spirit") — rewritten in the site's plain
+  register with claims the business actually owns.
 
 ## Rebrand readiness
 

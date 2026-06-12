@@ -58,6 +58,12 @@ GitHub builds the site and deploys it to GitHub Pages. One-time setup: repo
 real URL in `site.config.json → seo.baseUrl` and push again (fixes canonical
 URLs and the sitemap).
 
+**Preview vs. launch:** `site.config.json → seo.preview` is `true` right now,
+which (a) keeps every page out of search indexes (`noindex`) so the preview
+URL can't compete with the real janesspa.com, and (b) enables the `?review=1`
+feedback button. At launch: set it to `false`, set `seo.baseUrl` to the real
+domain, rebuild, push.
+
 Moving to the real domain later: point `janesspa.com` DNS at GitHub Pages (or
 any static host — Cloudflare Pages, Netlify), set `seo.baseUrl` to
 `https://janesspa.com`, rebuild. **Important:** the old WordPress site has 18
@@ -121,7 +127,7 @@ The flag persists while browsing and stays out of normal visitors' way.
 
 ## Quality
 
-Lighthouse (homepage, local): Performance 98 · Accessibility 96→100 after
-contrast fixes · Best Practices 100 · SEO 100. Responsive to 360px, visible
-keyboard focus, `prefers-reduced-motion` honored, semantic HTML throughout,
-DaySpa JSON-LD with NAP + geo + hours.
+Lighthouse (live site, homepage): **Performance 100 · Accessibility 100 ·
+Best Practices 100 · SEO 100.** Responsive to 360px, visible keyboard focus,
+`prefers-reduced-motion` honored, semantic HTML throughout, DaySpa JSON-LD
+with NAP + geo + hours.
