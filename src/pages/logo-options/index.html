@@ -1,0 +1,578 @@
+<!--page {
+  "title": "Logo options (internal review) | Jane's Spa",
+  "description": "Internal logo candidate review page — not linked from the public site.",
+  "noindex": true
+} -->
+{{> head}}
+<style>
+  /* ---- logo options page (self-contained; main.css untouched) ---- */
+  .logo-ctx,
+  .cell--light {
+    --lg-ink: var(--spruce-900);
+    --lg-accent: var(--brass-500);
+    --lg-paper: var(--steam-50);
+  }
+
+  .cell--dark,
+  .gift-card {
+    --lg-ink: var(--steam-50);
+    --lg-accent: var(--brass-300);
+    --lg-paper: var(--spruce-900);
+  }
+
+  .cand {
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3vw, 32px);
+    margin-bottom: clamp(24px, 4vh, 40px);
+  }
+
+  .cand__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cand__head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .cand__type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--steam-50);
+    background: var(--spruce-700);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+  }
+
+  .cand__why {
+    width: 100%;
+    margin: 0;
+    color: var(--spruce-700);
+    font-size: 0.9375rem;
+    max-width: 64em;
+  }
+
+  .cand__grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  }
+
+  .cell {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--stone-200);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 170px;
+    position: relative;
+  }
+
+  .cell--light {
+    background: var(--steam-50);
+  }
+
+  .cell--dark {
+    background: var(--spruce-900);
+    border-color: var(--spruce-900);
+  }
+
+  .cell__tag {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--spruce-700);
+    opacity: 0.75;
+  }
+
+  .cell--dark .cell__tag {
+    color: var(--sage-300);
+  }
+
+  .logo-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .fav-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+  }
+
+  .fav-strip span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6875rem;
+    color: var(--spruce-700);
+  }
+
+  .gift-card {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1.586;
+    border-radius: 14px;
+    padding: 7% 8%;
+    background:
+      radial-gradient(380px 200px at 85% -20%, color-mix(in srgb, var(--brass-500) 18%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--spruce-700), var(--spruce-900) 70%);
+    color: var(--steam-50);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .gc-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass-300);
+    padding-top: 4px;
+    white-space: nowrap;
+  }
+
+  .gc-mid {
+    font-family: var(--font-body);
+    letter-spacing: 0.32em;
+    font-size: 0.9375rem;
+    color: var(--sage-300);
+  }
+
+  .gc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--sage-300);
+  }
+
+  .gc-foot strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    color: var(--steam-50);
+  }
+
+  .note-chip {
+    font-size: 0.8125rem;
+    color: var(--spruce-700);
+    text-align: center;
+    max-width: 24em;
+  }
+</style>
+<main id="main" class="logo-ctx">
+
+  <!-- ================= shared geometry: marks never encode the name ================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- M1 · three curls (steam off warm towels) -->
+      <symbol id="mk-curls" viewBox="0 0 64 64">
+        <g fill="none" stroke-linecap="round" stroke-width="3.5">
+          <path stroke="var(--lg-ink)" d="M20 47c5-6-5-11 0-19"/>
+          <path stroke="var(--lg-accent)" d="M32 50c6-8-6-15 0-24"/>
+          <path stroke="var(--lg-ink)" d="M44 47c5-6-5-11 0-19"/>
+        </g>
+      </symbol>
+
+      <!-- M2 · treatment-room arch with one rising curl -->
+      <symbol id="mk-arch" viewBox="0 0 64 64">
+        <g fill="none" stroke-linecap="round">
+          <path stroke="var(--lg-ink)" stroke-width="3.5" d="M14 54V32a18 18 0 0 1 36 0v22"/>
+          <path stroke="var(--lg-ink)" stroke-width="3.5" d="M7 54h50"/>
+          <path stroke="var(--lg-accent)" stroke-width="3" d="M32 46c5-6-5-11 0-19"/>
+        </g>
+      </symbol>
+
+      <!-- M3 · leaf whose vein is the steam line -->
+      <symbol id="mk-leaf" viewBox="0 0 64 64">
+        <path fill="var(--lg-ink)" d="M32 7C15 22 15 43 32 57c17-14 17-35 0-50Z"/>
+        <path fill="none" stroke="var(--lg-accent)" stroke-width="3" stroke-linecap="round" d="M32 49c5-6-5-11 0-19c4-5-4-9 0-14"/>
+      </symbol>
+
+      <!-- M4 · warm towel stack, steam above -->
+      <symbol id="mk-towels" viewBox="0 0 64 64">
+        <g fill="var(--lg-ink)">
+          <rect x="14" y="46" width="36" height="8" rx="4"/>
+          <rect x="18" y="34" width="28" height="8" rx="4"/>
+          <rect x="22" y="22" width="20" height="8" rx="4"/>
+        </g>
+        <path fill="none" stroke="var(--lg-accent)" stroke-width="3" stroke-linecap="round" d="M32 17c4-5-4-9 0-14"/>
+      </symbol>
+
+      <!-- M5 · monogram tile: display J + curl apostrophe -->
+      <symbol id="mk-monoj" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="var(--lg-ink)"/>
+        <text x="28" y="48" text-anchor="middle" font-size="44" fill="var(--lg-paper)" style="font-family: var(--font-display)">J</text>
+        <path fill="none" stroke="var(--lg-accent)" stroke-width="3" stroke-linecap="round" d="M45 25c4-4-3-7 1-12"/>
+      </symbol>
+
+      <!-- M6 · roundel: curls in a ringed coin -->
+      <symbol id="mk-roundel" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="var(--lg-ink)"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="var(--lg-accent)" stroke-width="1.5"/>
+        <g fill="none" stroke-linecap="round" stroke-width="3">
+          <path stroke="var(--lg-paper)" d="M23 43c4-5-4-9 0-15"/>
+          <path stroke="var(--lg-accent)" d="M32 45c5-6-5-12 0-19"/>
+          <path stroke="var(--lg-paper)" d="M41 43c4-5-4-9 0-15"/>
+        </g>
+      </symbol>
+
+      <!-- W1 · settled-name wordmark (text renders from brand.name) -->
+      <symbol id="wm-name" viewBox="0 0 360 112">
+        <text x="180" y="62" text-anchor="middle" font-size="56" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="180" y="94" text-anchor="middle" font-size="11.5" letter-spacing="3.6" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+
+      <!-- W2 · caps wordmark with steam underline -->
+      <symbol id="wm-caps" viewBox="0 0 380 86">
+        <text x="190" y="46" text-anchor="middle" font-size="34" letter-spacing="9" fill="var(--lg-ink)" style="font-family: var(--font-display); text-transform: uppercase">{{brand.name}}</text>
+        <path fill="none" stroke="var(--lg-accent)" stroke-width="1.6" stroke-linecap="round" d="M130 66c12-6 20 6 32 2s24-8 36-2 24 6 36 0 16-4 24 0"/>
+      </symbol>
+
+      <!-- horizontal lockups: mark + swappable wordmark -->
+      <symbol id="lk-curls" viewBox="0 0 440 96">
+        <use href="#mk-curls" x="10" y="16" width="64" height="64"/>
+        <text x="96" y="54" font-size="40" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="98" y="80" font-size="11.5" letter-spacing="3.2" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+      <symbol id="lk-arch" viewBox="0 0 440 96">
+        <use href="#mk-arch" x="10" y="16" width="64" height="64"/>
+        <text x="96" y="54" font-size="40" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="98" y="80" font-size="11.5" letter-spacing="3.2" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+      <symbol id="lk-leaf" viewBox="0 0 440 96">
+        <use href="#mk-leaf" x="10" y="16" width="64" height="64"/>
+        <text x="96" y="54" font-size="40" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="98" y="80" font-size="11.5" letter-spacing="3.2" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+      <symbol id="lk-towels" viewBox="0 0 440 96">
+        <use href="#mk-towels" x="10" y="16" width="64" height="64"/>
+        <text x="96" y="54" font-size="40" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="98" y="80" font-size="11.5" letter-spacing="3.2" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+      <symbol id="lk-monoj" viewBox="0 0 440 96">
+        <use href="#mk-monoj" x="10" y="16" width="64" height="64"/>
+        <text x="96" y="54" font-size="40" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="98" y="80" font-size="11.5" letter-spacing="3.2" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+      <!-- stacked lockup for the roundel -->
+      <symbol id="lk-roundel" viewBox="0 0 320 176">
+        <use href="#mk-roundel" x="128" y="2" width="64" height="64"/>
+        <text x="160" y="112" text-anchor="middle" font-size="36" fill="var(--lg-ink)" style="font-family: var(--font-display)">{{brand.name}}</text>
+        <text x="160" y="140" text-anchor="middle" font-size="10.5" letter-spacing="3" fill="var(--lg-accent)" style="font-family: var(--font-body); font-weight: 600">SKIN CARE &amp; DAY SPA · REGINA</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Internal · not linked from the public site</span>
+      <h1>Logo options</h1>
+      <p class="lede">Eight candidates, all drawn from the live design tokens (spruce, steam, sage, brass; Gloock + Albert Sans). <strong>Every mark is pure geometry — none encodes the name.</strong> Lockup text renders from <code>site.config.json → brand.name</code>, so a future rename re-renders every lockup on this page without touching a single mark.</p>
+      <p class="muted">Each candidate: lockup on light and dark, the mark alone at favicon sizes, and a mock gift card. The chosen wordmark ships as outlined paths in production; marks already are. Browsing with <code>?review=1</code>? Tap the feedback button to vote.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+
+      <!-- 1 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>1 · The settled name</h2><span class="cand__type">Pure wordmark</span>
+          <p class="cand__why">The quietest option: Gloock carrying the name alone, brass service line beneath. Zero symbolism to maintain — but no mark to put on a towel tag.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 360 112" width="320" role="img" aria-label="Wordmark candidate 1 on light"><use href="#wm-name"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 360 112" width="320" role="img" aria-label="Wordmark candidate 1 on dark"><use href="#wm-name"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Small sizes</span>
+            <svg class="logo-svg" viewBox="0 0 360 112" width="200"><use href="#wm-name"/></svg>
+            <svg class="logo-svg" viewBox="0 0 360 112" width="120"><use href="#wm-name"/></svg>
+            <p class="note-chip">No standalone mark — pairs with any mark candidate below for favicon duty.</p>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 360 112" width="150"><use href="#wm-name"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>Never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>2 · Caps &amp; steam</h2><span class="cand__type">Pure wordmark</span>
+          <p class="cand__why">Letterspaced Gloock caps over the steam rule — ties the wordmark to the site's one animated signature. Formal, almost apothecary.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 380 86" width="330" role="img" aria-label="Wordmark candidate 2 on light"><use href="#wm-caps"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 380 86" width="330" role="img" aria-label="Wordmark candidate 2 on dark"><use href="#wm-caps"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Small sizes</span>
+            <svg class="logo-svg" viewBox="0 0 380 86" width="210"><use href="#wm-caps"/></svg>
+            <svg class="logo-svg" viewBox="0 0 380 86" width="130"><use href="#wm-caps"/></svg>
+            <p class="note-chip">No standalone mark — pairs with any mark candidate below.</p>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 380 86" width="160"><use href="#wm-caps"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>Never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>3 · Three curls</h2><span class="cand__type">Mark + lockup</span>
+          <p class="cand__why">The brand seed that already lives in the favicon and steam rule: steam off warm towels, middle curl in brass. Name-independent and already familiar to the site.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Three curls lockup on light"><use href="#lk-curls"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Three curls lockup on dark"><use href="#lk-curls"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-curls"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-curls"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-curls"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-curls"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-curls"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>4 · The arch</h2><span class="cand__type">Mark + lockup</span>
+          <p class="cand__why">A treatment-room doorway with one curl rising through it — "walk in, exhale." Echoes the section-as-rooms idea in DESIGN.md. Reads clearly at 16px as a keyhole arch.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Arch lockup on light"><use href="#lk-arch"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Arch lockup on dark"><use href="#lk-arch"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-arch"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-arch"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-arch"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-arch"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-arch"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>5 · Leaf vein</h2><span class="cand__type">Mark + lockup</span>
+          <p class="cand__why">A eucalyptus leaf whose vein is the steam line — skin care (botanical) and spa (steam) in one shape. The strongest silhouette of the set at tiny sizes.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Leaf lockup on light"><use href="#lk-leaf"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Leaf lockup on dark"><use href="#lk-leaf"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-leaf"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-leaf"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-leaf"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-leaf"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-leaf"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>6 · Warm stack</h2><span class="cand__type">Mark + lockup</span>
+          <p class="cand__why">Three folded towels, steam rising — the most literal "day spa" of the set, friendly and solid. Also reads as prairie strata.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Towel stack lockup on light"><use href="#lk-towels"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Towel stack lockup on dark"><use href="#lk-towels"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-towels"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-towels"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-towels"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-towels"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-towels"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>7 · Monogram tile</h2><span class="cand__type">Monogram</span>
+          <p class="cand__why">Gloock "J" on the rounded tile with a brass curl as the apostrophe. Caveat: a future rename away from a J-name would retire this mark — it trades longevity for personality. Shown for completeness.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Monogram lockup on light"><use href="#lk-monoj"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 440 96" width="360" role="img" aria-label="Monogram lockup on dark"><use href="#lk-monoj"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-monoj"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-monoj"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-monoj"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-monoj"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-monoj"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="cand">
+        <div class="cand__head">
+          <h2>8 · The roundel</h2><span class="cand__type">Mark + stacked lockup</span>
+          <p class="cand__why">The three curls struck as a coin — brass ring, steam strokes on spruce. Made for embroidery, wax seals, sticker-on-tissue-paper. The stacked lockup suits signage and the gift card face.</p>
+        </div>
+        <div class="cand__grid">
+          <figure class="cell cell--light"><span class="cell__tag">Light</span>
+            <svg class="logo-svg" viewBox="0 0 320 176" width="250" role="img" aria-label="Roundel stacked lockup on light"><use href="#lk-roundel"/></svg>
+          </figure>
+          <figure class="cell cell--dark"><span class="cell__tag">Dark</span>
+            <svg class="logo-svg" viewBox="0 0 320 176" width="250" role="img" aria-label="Roundel stacked lockup on dark"><use href="#lk-roundel"/></svg>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Mark alone · favicon</span>
+            <svg class="logo-svg" viewBox="0 0 64 64" width="96"><use href="#mk-roundel"/></svg>
+            <div class="fav-strip">
+              <span><svg viewBox="0 0 64 64" width="48" height="48"><use href="#mk-roundel"/></svg>48</span>
+              <span><svg viewBox="0 0 64 64" width="32" height="32"><use href="#mk-roundel"/></svg>32</span>
+              <span><svg viewBox="0 0 64 64" width="16" height="16"><use href="#mk-roundel"/></svg>16</span>
+            </div>
+          </figure>
+          <figure class="cell cell--light"><span class="cell__tag">Gift card</span>
+            <div class="gift-card">
+              <div class="gc-top">
+                <svg class="logo-svg" viewBox="0 0 64 64" width="46"><use href="#mk-roundel"/></svg>
+                <span class="gc-label">Gift card</span>
+              </div>
+              <div class="gc-mid">···· ···· ····</div>
+              <div class="gc-foot"><span>{{brand.name}} · never expires</span><strong>$185</strong></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <p class="muted">How to choose: pick one <em>mark</em> (3–8) and one <em>wordmark voice</em> (1 or 2) — they combine freely because the mark never carries the name. Marks 3, 4, 5, 6 and 8 survive any future rename untouched; 7 is bound to a J-name.</p>
+    </div>
+  </section>
+
+</main>
+{{> footer}}
