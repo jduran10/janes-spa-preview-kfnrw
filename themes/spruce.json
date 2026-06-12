@@ -1,0 +1,16 @@
+{
+  "_theme": "spruce",
+  "_label": "Spruce",
+  "_description": "Spruce green, warm steam, brass — Regina winter warmth. The original direction.",
+  "colors": {
+    "spruce-900": "#16302B",
+    "spruce-700": "#2C4A42",
+    "sage-300": "#C9D4C5",
+    "steam-50": "#F6F4EF",
+    "stone-200": "#E3DDD1",
+    "brass-300": "#C8A551",
+    "brass-500": "#A8842C",
+    "brass-700": "#7A5F1D",
+    "ink-900": "#1F2B27"
+  }
+}

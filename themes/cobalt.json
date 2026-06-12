@@ -1,0 +1,16 @@
+{
+  "_theme": "cobalt",
+  "_label": "Cobalt",
+  "_description": "Cobalt blue and silver on white — professional, confident, strong.",
+  "colors": {
+    "spruce-900": "#1F4498",
+    "spruce-700": "#2A52AC",
+    "sage-300": "#C9CDD3",
+    "steam-50": "#FFFFFF",
+    "stone-200": "#C5C9D1",
+    "brass-300": "#8FA7D9",
+    "brass-500": "#3D5FBF",
+    "brass-700": "#1F4498",
+    "ink-900": "#141414"
+  }
+}

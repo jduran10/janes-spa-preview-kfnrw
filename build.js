@@ -2,19 +2,22 @@
 /**
  * Jane's Spa — zero-dependency static site build.
  *
- *   node build.js              build to dist/ using site.config.json
- *   node build.js --base=/foo  override the URL prefix for internal links
+ *   node build.js                    build full site to dist/
+ *   node build.js --theme=spruce     build spruce theme to dist/spruce/
+ *   node build.js --theme=cobalt     build cobalt theme to dist/cobalt/
+ *   node build.js --theme=charcoal   build charcoal theme to dist/charcoal/
+ *   node build.js --chooser          build chooser page to dist/index.html
+ *   node build.js --base=/foo        override URL prefix for internal links
  *
- * How it works:
- *   - src/pages/**.html are templates. Each may start with a front-matter
- *     comment:  <!--page {"title": "...", "description": "..."} -->
- *   - {{> name}} includes src/partials/name.html ({{> content/specials}}
- *     includes src/content/specials.html — that file is the one the front
- *     desk edits for specials).
- *   - {{dotted.path}} tokens resolve against site.config.json plus the
- *     computed values: base, year, hoursHtml, jsonld, page.*
- *   - dist/css/tokens.css is generated from theme.colors/theme.fonts, so a
- *     rebrand (name, tagline, logo, palette) is a one-file edit.
+ * Theme builds load a color/font overlay from themes/{name}.json on top of
+ * site.config.json and output to dist/{name}/. The chooser page links all
+ * three and writes only dist/index.html without touching the theme subdirs.
+ *
+ * How templates work:
+ *   - src/pages/**.html may begin with <!--page {"title":"…"} --> front-matter.
+ *   - {{> name}} includes src/partials/name.html (or src/content/name.html).
+ *   - {{dotted.path}} tokens resolve against the merged config + computed values.
+ *   - dist/css/tokens.css is generated from theme.colors/theme.fonts.
  */
 'use strict';
 
@@ -23,11 +26,34 @@ const path = require('path');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
-const DIST = path.join(ROOT, 'dist');
+
+/* ----------------------------------------------------------------- CLI args */
+
+const THEME = process.argv.find((a) => a.startsWith('--theme='))?.slice('--theme='.length) || null;
+const CHOOSER_MODE = process.argv.includes('--chooser');
+
+/* ------------------------------------------------------------ directories */
+
+const ROOT_DIST = path.join(ROOT, 'dist');
+const DIST = THEME ? path.join(ROOT_DIST, THEME) : ROOT_DIST;
+
+/* --------------------------------------------------------------- config */
 
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 
-const BASE_URL = String(config.seo.baseUrl || '').replace(/\/+$/, '');
+if (THEME) {
+  const tp = path.join(ROOT, 'themes', `${THEME}.json`);
+  if (!fs.existsSync(tp)) throw new Error(`Unknown theme "${THEME}" — create themes/${THEME}.json`);
+  const overlay = JSON.parse(fs.readFileSync(tp, 'utf8'));
+  config.theme.colors = { ...config.theme.colors, ...overlay.colors };
+  if (overlay.fonts) config.theme.fonts = { ...config.theme.fonts, ...overlay.fonts };
+}
+
+/* ------------------------------------------------------------- URLs */
+
+const RAW_BASE_URL = String(config.seo.baseUrl || '').replace(/\/+$/, '');
+const BASE_URL = THEME ? `${RAW_BASE_URL}/${THEME}` : RAW_BASE_URL;
+
 const baseArg = process.argv.find((a) => a.startsWith('--base='));
 let BASE;
 if (baseArg) {
@@ -183,6 +209,8 @@ function replaceTokens(html, ctx, file) {
 /* ------------------------------------------------------------------ build */
 
 function build() {
+  if (CHOOSER_MODE) { buildChooser(); return; }
+
   rmrf(DIST);
   fs.mkdirSync(DIST, { recursive: true });
 
@@ -239,8 +267,6 @@ ${colors}
       year: new Date().getFullYear(),
       hoursHtml: hoursHtml(),
       jsonld: jsonld(),
-      // preview builds are kept out of search indexes and carry the
-      // review-mode routing meta; production builds get neither.
       robotsMeta:
         config.seo.preview || page.noindex
           ? '<meta name="robots" content="noindex, nofollow">'
@@ -273,11 +299,118 @@ ${colors}
 
   // 5. report
   for (const w of warnings) console.warn('warn:', w);
-  console.log(`built ${pageFiles.length} pages -> dist/ (base="${BASE}")`);
-  if (warnings.length) {
-    console.warn(`${warnings.length} warning(s)`);
-    process.exitCode = 0; // warnings are non-fatal; missing tokens render empty
-  }
+  const dest = THEME ? `dist/${THEME}/` : 'dist/';
+  console.log(`built ${pageFiles.length} pages -> ${dest} (base="${BASE}")`);
+  if (warnings.length) process.exitCode = 0;
+}
+
+/* ------------------------------------------------------------ chooser page */
+
+function loadThemeMeta(name) {
+  const tp = path.join(ROOT, 'themes', `${name}.json`);
+  if (!fs.existsSync(tp)) return null;
+  return JSON.parse(fs.readFileSync(tp, 'utf8'));
+}
+
+function chooserCard(t, baseUrl) {
+  const c = t.colors;
+  const url = `${baseUrl}/${t._theme}/`;
+  return `
+    <div class="card">
+      <div class="preview" style="background:${c['steam-50']}">
+        <div class="preview__bar" style="background:${c['spruce-900']}">
+          <div class="preview__dot" style="background:${c['sage-300']}"></div>
+          <span class="preview__wordmark" style="color:${c['sage-300']}">Jane's</span>
+        </div>
+        <div class="preview__body">
+          <div class="preview__eyebrow" style="background:${c['brass-500']}"></div>
+          <div class="preview__h1" style="background:${c['spruce-900']};opacity:0.82"></div>
+          <div class="preview__lede" style="background:${c['spruce-700']};opacity:0.38"></div>
+          <div class="preview__btn" style="background:${c['spruce-900']}"></div>
+        </div>
+        <div class="preview__rule" style="background:linear-gradient(90deg,transparent,${c['brass-500']}99,transparent)"></div>
+      </div>
+      <div class="card__body">
+        <div class="swatches">
+          <div class="swatch" style="background:${c['spruce-900']}"></div>
+          <div class="swatch" style="background:${c['brass-500']}"></div>
+          <div class="swatch" style="background:${c['sage-300']}"></div>
+          <div class="swatch" style="background:${c['steam-50']};border-color:${c['stone-200']}"></div>
+        </div>
+        <p class="card__name">${t._label}</p>
+        <p class="card__desc">${t._description}</p>
+        <a class="card__cta" href="${url}"
+           style="background:${c['spruce-900']};color:${c['steam-50']}">
+          View ${t._label} version →
+        </a>
+      </div>
+    </div>`;
+}
+
+function buildChooser() {
+  const themes = ['spruce', 'cobalt', 'charcoal'].map(loadThemeMeta).filter(Boolean);
+  const cards = themes.map((t) => chooserCard(t, RAW_BASE_URL)).join('');
+  const feedbackHref = `mailto:${config.review.feedbackTo}?cc=${encodeURIComponent(config.review.feedbackCc)}&subject=${encodeURIComponent("Jane's Spa — design feedback")}`;
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jane's Spa — Choose a design</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#16302B">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#ede9e0;color:#1a1a1a;min-height:100vh}
+    .page{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(20px,5vw,48px)}
+    .masthead{text-align:center;margin-bottom:clamp(36px,6vw,56px)}
+    .masthead__title{font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:300;letter-spacing:.04em;margin:0 0 12px;color:#16302b}
+    .masthead__sub{font-size:1rem;color:#666;margin:0;max-width:48em;margin-inline:auto;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-bottom:clamp(36px,6vw,56px)}
+    .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.09);display:flex;flex-direction:column}
+    .preview{height:210px;display:flex;flex-direction:column;overflow:hidden}
+    .preview__bar{height:38px;display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0}
+    .preview__dot{width:10px;height:10px;border-radius:50%;opacity:.5}
+    .preview__wordmark{font-size:12px;font-weight:600;letter-spacing:.1em;font-family:Georgia,serif;font-style:italic}
+    .preview__body{flex:1;padding:18px 22px 14px;display:flex;flex-direction:column;gap:9px}
+    .preview__eyebrow{height:7px;width:52px;border-radius:2px}
+    .preview__h1{height:20px;width:140px;border-radius:3px}
+    .preview__lede{height:10px;width:185px;border-radius:2px}
+    .preview__btn{height:30px;width:88px;border-radius:7px}
+    .preview__rule{height:1.5px}
+    .card__body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .swatches{display:flex;gap:7px}
+    .swatch{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,0,0,.1)}
+    .card__name{font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0}
+    .card__desc{font-size:.875rem;line-height:1.55;color:#555;margin:0;flex:1}
+    .card__cta{display:block;text-align:center;padding:11px 20px;border-radius:8px;font-size:.875rem;font-weight:600;letter-spacing:.06em;text-decoration:none;margin-top:4px;transition:opacity .2s}
+    .card__cta:hover{opacity:.87}
+    .footer{display:flex;flex-direction:column;align-items:center;gap:16px}
+    .feedback-btn{display:inline-block;padding:11px 28px;border:1.5px solid #555;border-radius:100px;font-size:.875rem;color:#333;text-decoration:none;font-weight:500;transition:background .18s}
+    .feedback-btn:hover{background:rgba(0,0,0,.04)}
+    .footer-note{font-size:.8125rem;color:#999;text-align:center;margin:0;max-width:44em}
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <h1 class="masthead__title">Jane's Spa — Design Review</h1>
+    <p class="masthead__sub">Three colour directions, one codebase, identical content and copy. Pick the palette that feels most like Jane's — promoting the winner takes about two minutes.</p>
+  </header>
+  <div class="cards">${cards}
+  </div>
+  <footer class="footer">
+    <a class="feedback-btn" href="${feedbackHref}">Send feedback →</a>
+    <p class="footer-note">All three builds are identical in content — services, prices, hours, copy. Only colours and logo rendering differ.</p>
+  </footer>
+</div>
+</body>
+</html>`;
+
+  fs.mkdirSync(ROOT_DIST, { recursive: true });
+  fs.writeFileSync(path.join(ROOT_DIST, 'index.html'), html);
+  console.log(`built chooser -> dist/index.html`);
 }
 
 build();

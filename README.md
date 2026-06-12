@@ -5,11 +5,59 @@ A fast, dependency-free static site for Jane's Skin Care & Day Spa
 ~250-line zero-dependency Node build script. No WordPress, no frameworks,
 no database — hostable anywhere for free.
 
+## Theme chooser — live preview URLs
+
+The site builds in three colour directions from one codebase. The owner can
+compare them at the chooser page and pick the palette that feels right.
+
+| URL | What it is |
+| --- | --- |
+| `https://jduran10.github.io/janes-spa-preview-kfnrw/` | **Chooser page** — three cards, one per theme |
+| `https://jduran10.github.io/janes-spa-preview-kfnrw/spruce/` | Spruce (green + brass, current direction) |
+| `https://jduran10.github.io/janes-spa-preview-kfnrw/cobalt/` | Cobalt (cobalt blue + silver) |
+| `https://jduran10.github.io/janes-spa-preview-kfnrw/charcoal/` | Charcoal (near-black + champagne silver) |
+
+### Promoting the winning theme
+
+Once the owner picks a theme, two steps:
+
+1. **Copy the winning theme's tokens into `site.config.json → theme.colors`.**
+   Open `themes/{winner}.json`, copy the `colors` block verbatim into
+   `site.config.json → theme.colors`, then delete the two losing theme files.
+
+2. **Update the workflow.** In `.github/workflows/pages.yml`, replace the four
+   theme build commands with a single `node build.js`. This makes the site build
+   to `dist/` (root) instead of `dist/{theme}/`. The chooser page disappears —
+   the root is the real site.
+
+3. **Set `seo.preview` to `false` and `seo.baseUrl` to `https://janesspa.com`**
+   when the domain is ready. Everything else in EDIT-ME.md under "Deploying"
+   applies unchanged.
+
+### Archiving the losing themes
+
+Delete `themes/spruce.json`, `themes/cobalt.json`, `themes/charcoal.json` (except
+the winner's, which was already merged into `site.config.json`). Commit and push.
+
+### Text for the operator to send the owner
+
+> I've put up a design review page for your new website —
+> https://jduran10.github.io/janes-spa-preview-kfnrw/
+> Three colour directions, all with the same content. Have a scroll through
+> each and let me know which one feels most like Jane's. No rush — they'll all
+> stay up until you decide.
+
+---
+
 ## Quick start
 
 ```
-node build.js     # builds the site into dist/
-node serve.js     # preview at http://localhost:5173/janesspa-site/
+node build.js                   # builds all three themes + chooser (run all four below)
+node build.js --theme=spruce    # spruce theme only → dist/spruce/
+node build.js --theme=cobalt    # cobalt theme only → dist/cobalt/
+node build.js --theme=charcoal  # charcoal theme only → dist/charcoal/
+node build.js --chooser         # chooser page only → dist/index.html
+node serve.js                   # preview at http://localhost:5173/janesspa-site/
 ```
 
 Requires Node 18+. Nothing to install — there is no `node_modules`.
@@ -18,14 +66,27 @@ Requires Node 18+. Nothing to install — there is no `node_modules`.
 
 | Path | What it is |
 | --- | --- |
-| `site.config.json` | **The rebrand file.** Brand name, tagline, logo, colors, fonts, phone, address, hours, gift-card link. Edit this, rebuild, done. |
+| `site.config.json` | **The rebrand file.** Brand name, tagline, logo, descriptor, colors, fonts, phone, address, hours, gift-card link. Edit this, rebuild, done. |
+| `themes/` | Three color-only overrides (`spruce.json`, `cobalt.json`, `charcoal.json`). Each is merged over `site.config.json → theme.colors` at build time. |
 | `src/pages/` | One HTML template per page. Front-matter comment at the top sets title/description. |
 | `src/partials/` | Shared header (`head.html`), footer, steam-rule divider, CTA band. |
 | `src/content/specials.html` | **The specials file** — see below. |
 | `src/css/main.css` | The whole design system. `css/tokens.css` is generated from the config. |
 | `src/js/main.js` | Scroll reveals, mobile nav, filters, forms, review mode. Site works with JS off. |
-| `build.js` | Token replacement, partials, sitemap.xml, robots.txt, JSON-LD, year stamping. |
+| `build.js` | Token replacement, partials, sitemap.xml, robots.txt, JSON-LD, year stamping. Supports `--theme` and `--chooser` flags. |
 | `tools/make-icons.ps1` | Regenerates favicons + the social-share card from brand colors (Windows). |
+
+### How the theme system works
+
+`build.js --theme=name` merges `themes/name.json → colors` on top of
+`site.config.json → theme.colors`, then builds the full site to `dist/{name}/`
+with `BASE` set to `/{repo}/{name}` so all internal links point to the right
+subpath. CSS never changes — only `tokens.css` is regenerated with the new
+color values. The logo SVGs use `currentColor` so they recolor automatically.
+
+The `brand.descriptor` token in `site.config.json` controls the small caps line
+beneath the wordmark (`SPA & WELLNESS CENTER`). Changing it to `WELLNESS COLLECTIVE`
+requires editing one field; no SVGs need to be touched.
 
 ## Routine edits (front desk / owner)
 

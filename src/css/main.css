@@ -240,27 +240,28 @@ a:hover {
 }
 
 .wordmark {
-  font-family: var(--font-display);
-  font-size: 1.625rem;
   color: var(--spruce-900);
   text-decoration: none;
+  display: block;
   line-height: 1;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.2rem;
 }
 
-.wordmark small {
-  font-family: var(--font-body);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--brass-700);
+.site-logo {
+  display: block;
+  height: 46px;
+  width: auto;
 }
 
-.site-footer .wordmark small {
-  color: var(--brass-300);
+.site-logo--footer {
+  height: 40px;
+}
+
+.logo-descriptor {
+  fill: var(--brass-700);
+}
+
+.site-footer .logo-descriptor {
+  fill: var(--brass-300);
 }
 
 .site-nav ul {

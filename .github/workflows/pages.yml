@@ -22,7 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node build.js
+
+      # Three themed builds — each writes to dist/{theme}/ without touching siblings.
+      # The chooser page writes dist/index.html and links all three.
+      - run: node build.js --theme=spruce
+      - run: node build.js --theme=cobalt
+      - run: node build.js --theme=charcoal
+      - run: node build.js --chooser
+
       - uses: actions/configure-pages@v5
         with:
           enablement: true

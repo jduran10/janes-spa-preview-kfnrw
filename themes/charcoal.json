@@ -1,0 +1,16 @@
+{
+  "_theme": "charcoal",
+  "_label": "Charcoal",
+  "_description": "Near-black and champagne silver on warm off-white — understated luxury.",
+  "colors": {
+    "spruce-900": "#141414",
+    "spruce-700": "#2A2A2A",
+    "sage-300": "#D6D2C4",
+    "steam-50": "#F5F3EE",
+    "stone-200": "#D6D2C4",
+    "brass-300": "#B8B2A0",
+    "brass-500": "#9C957F",
+    "brass-700": "#6B6456",
+    "ink-900": "#1E1E1E"
+  }
+}
